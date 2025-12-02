@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 1: Responsive Grid Layout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* General styling for the page and layout */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            padding: 20px;
+        }
+
+        .grid-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            gap: 20px; /* Default gap between items */
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .grid-item {
+            background-color: #3b82f6; /* Blue for contrast */
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        /* --- 1. DEFAULT LAYOUT (Large Screens: > 1000px) --- */
+        /* Start with the largest layout first, 3 columns */
+        .grid-container {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        /* --- 2. Medium Screens (max-width 1000px) --- */
+        /* The requirement is to keep 3 columns for max-width 1000px.
+           The default styling above already covers this, so no media query is strictly needed,
+           but including it for clarity if the default were different. */
+        @media (max-width: 1000px) {
+            .grid-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px; /* Slight padding adjustment */
+            }
+        }
+
+        /* --- 3. Tablet Screens (max-width 768px) --- */
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns */
+                gap: 20px; 
+            }
+            .grid-item {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* --- 4. Mobile Screens (max-width 480px) --- */
+        @media (max-width: 480px) {
+            .grid-container {
+                grid-template-columns: 1fr; /* 1 column */
+                gap: 15px; 
+            }
+            .grid-item {
+                font-size: 1.1rem;
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+
+    <div class="grid-container">
+        <div class="grid-item">Item 1 </div>
+        <div class="grid-item">Item 2 </div>
+        <div class="grid-item">Item 3 </div>
+        <div class="grid-item">Item 4 </div>
+        <div class="grid-item">Item 5 </div>
+        <div class="grid-item">Item 6 </div>
+        <div class="grid-item">Item 7</div>
+        <div class="grid-item">Item 8</div>
+    </div>
+
+</body>
+</html>

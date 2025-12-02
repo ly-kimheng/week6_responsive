@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercise 4 - Media & Clamp</title>
+
+    <style>
+
+        /* --- GENERAL PAGE STYLING --- */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            margin: 30px 0 10px;
+            font-weight: bold;
+            color: #0077ff;
+        }
+
+        /* Centering wrapper for both exercises */
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        /* -----------------------------
+           EXERCISE 1: @MEDIA ONLY SCREEN
+        ------------------------------ */
+
+        /* Default → show SMALL */
+        .small {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 20px 30px;
+            font-size: 22px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .big {
+            display: none;
+        }
+
+        /* When screen width ≥ 600px → show BIG */
+        @media only screen and (min-width: 600px) {
+            .small {
+                display: none;
+            }
+            .big {
+                display: inline-block;
+                background: #2ecc71;
+                color: white;
+                padding: 25px 40px;
+                font-size: 30px;
+                border-radius: 8px;
+                font-weight: bold;
+            }
+        }
+
+        /* --------------------------
+           EXERCISE 2: CLAMP FUNCTION
+        --------------------------- */
+
+        .clamp-box {
+            background: #ccff00;   /* Green color as shown */
+            height: 300px;
+
+            /* clamp(min, preferred, max) */
+            width: clamp(300px, 100%, 800px);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!--          EXERCISE 1 - MEDIA QUERY         -->
+    <!-- ========================================= -->
+    <div class="section-title">EXERCISE 1: @media only screen</div>
+
+    <div class="wrapper">
+        <div class="content">
+            <span class="small">I'm SMALL 😳</span>
+            <span class="big">I'm BIG 😱</span>
+        </div>
+    </div>
+
+
+    <!-- ========================================= -->
+    <!--           EXERCISE 2 - CLAMP()            -->
+    <!-- ========================================= -->
+    <div class="section-title">EXERCISE 2: clamp() Property</div>
+
+    <div class="wrapper">
+        <div class="clamp-box"></div>
+    </div>
+
+</body>
+</html>
